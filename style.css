@@ -1,0 +1,392 @@
+:root {
+  --bg: #0b0d10;
+  --panel: #101419;
+  --text: #e4e7eb;
+  --muted: #8f98a3;
+  --line: #232a33;
+  --accent: #7ed7ff;
+  --max-width: 960px;
+}
+
+*,
+*::before,
+*::after {
+  box-sizing: border-box;
+}
+
+html,
+body {
+  margin: 0;
+  padding: 0;
+}
+
+body {
+  background: var(--bg);
+  color: var(--text);
+  font-family: "Space Grotesk", "Segoe UI", sans-serif;
+  line-height: 1.65;
+  min-height: 100vh;
+  position: relative;
+}
+
+.site-grid {
+  position: fixed;
+  inset: 0;
+  background-image:
+    linear-gradient(var(--line) 1px, transparent 1px),
+    linear-gradient(90deg, var(--line) 1px, transparent 1px);
+  background-size: 32px 32px;
+  opacity: 0.2;
+  pointer-events: none;
+  z-index: 0;
+}
+
+.container {
+  position: relative;
+  z-index: 1;
+  max-width: var(--max-width);
+  margin: 0 auto;
+  padding: 3.5rem 1.25rem 4rem;
+}
+
+.section {
+  border: 1px solid var(--line);
+  background: var(--panel);
+  padding: 1.25rem;
+  margin-bottom: 1rem;
+}
+
+.hero {
+  padding-top: 1.5rem;
+}
+
+.eyebrow {
+  margin: 0 0 0.75rem;
+  color: var(--muted);
+  text-transform: uppercase;
+  letter-spacing: 0.08em;
+  font-size: 0.78rem;
+  font-family: "IBM Plex Mono", monospace;
+}
+
+h1,
+h2,
+h3 {
+  margin: 0;
+  letter-spacing: 0.02em;
+}
+
+h3 {
+  font-size: 1rem;
+}
+
+h1 {
+  font-size: clamp(1.9rem, 3.5vw, 2.7rem);
+  line-height: 1.2;
+}
+
+h2 {
+  font-size: 1.05rem;
+  margin-bottom: 0.95rem;
+  text-transform: uppercase;
+  letter-spacing: 0.08em;
+  font-family: "IBM Plex Mono", monospace;
+}
+
+.role {
+  margin: 0.4rem 0 0.9rem;
+  color: var(--muted);
+  font-size: 0.95rem;
+}
+
+.tagline {
+  margin: 0 0 0.95rem;
+  font-size: 1.1rem;
+}
+
+.intro,
+#philosophy-text {
+  margin: 0;
+  color: #c9d0d8;
+  max-width: 74ch;
+}
+
+.item-list,
+.contact-list {
+  margin: 0;
+  padding: 0;
+  list-style: none;
+  display: grid;
+  gap: 0.65rem;
+}
+
+.item-list li,
+.contact-list li {
+  padding: 0.65rem 0.75rem;
+  border: 1px solid var(--line);
+  background: #0d1116;
+}
+
+.projects {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 0.85rem;
+}
+
+.project {
+  border: 1px solid var(--line);
+  background: #0d1116;
+  padding: 0;
+}
+
+.project h3 {
+  font-size: 1rem;
+  margin-bottom: 0.6rem;
+}
+
+.project p {
+  margin: 0 0 0.55rem;
+  color: #cdd3da;
+  font-size: 0.95rem;
+}
+
+.project p:last-child {
+  margin-bottom: 0;
+}
+
+.project-summary {
+  width: 100%;
+  text-align: left;
+  border: 0;
+  background: transparent;
+  color: inherit;
+  padding: 0.85rem;
+  cursor: pointer;
+  font: inherit;
+}
+
+.project-summary:focus-visible {
+  outline: 1px solid var(--accent);
+  outline-offset: -1px;
+}
+
+.project-category {
+  color: var(--muted);
+  font-size: 0.78rem;
+  font-family: "IBM Plex Mono", monospace;
+  text-transform: uppercase;
+  letter-spacing: 0.08em;
+  margin-bottom: 0.5rem;
+}
+
+.project-panel {
+  max-height: 0;
+  overflow: hidden;
+  border-top: 1px solid var(--line);
+  transition: max-height 220ms ease;
+}
+
+.project-panel-inner {
+  padding: 0.8rem 0.85rem 0.95rem;
+}
+
+.project-panel .detail {
+  margin: 0 0 0.75rem;
+}
+
+.project-panel .detail:last-child {
+  margin-bottom: 0;
+}
+
+.project-panel h4 {
+  margin: 0 0 0.35rem;
+  font-size: 0.84rem;
+  text-transform: uppercase;
+  letter-spacing: 0.08em;
+  color: var(--muted);
+  font-family: "IBM Plex Mono", monospace;
+}
+
+.project-panel p {
+  margin: 0;
+}
+
+.github-btn {
+  display: inline-block;
+  border: 1px solid var(--line);
+  padding: 0.35rem 0.55rem;
+  font-size: 0.86rem;
+}
+
+.filter-group {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.5rem;
+  margin: 0 0 0.9rem;
+}
+
+.filter-btn {
+  border: 1px solid var(--line);
+  background: #0d1116;
+  color: var(--text);
+  padding: 0.35rem 0.6rem;
+  font: inherit;
+  font-size: 0.86rem;
+  cursor: pointer;
+}
+
+.filter-btn.is-active {
+  border-color: var(--accent);
+  color: var(--accent);
+}
+
+.filter-btn:focus-visible {
+  outline: 1px solid var(--accent);
+  outline-offset: 2px;
+}
+
+.timeline {
+  margin: 0;
+  padding: 0 0 0 1.25rem;
+  list-style: none;
+  border-left: 1px solid var(--line);
+}
+
+.timeline li {
+  position: relative;
+  padding: 0 0 0.9rem 0.95rem;
+  color: #cdd3da;
+}
+
+.timeline li:last-child {
+  padding-bottom: 0;
+}
+
+.timeline li::before {
+  content: "";
+  position: absolute;
+  left: -0.38rem;
+  top: 0.3rem;
+  width: 0.5rem;
+  height: 0.5rem;
+  border: 1px solid var(--accent);
+  background: #0d1116;
+}
+
+.timeline-step {
+  font-family: "IBM Plex Mono", monospace;
+  font-size: 0.9rem;
+}
+
+.featured-toggle {
+  border: 1px solid var(--line);
+  background: #0d1116;
+  color: var(--text);
+  padding: 0.45rem 0.7rem;
+  font: inherit;
+  font-size: 0.9rem;
+  cursor: pointer;
+  margin-top: 0.35rem;
+}
+
+.featured-toggle:focus-visible {
+  outline: 1px solid var(--accent);
+  outline-offset: 2px;
+}
+
+#featured-overview p {
+  margin: 0 0 0.65rem;
+  max-width: 78ch;
+  color: #cdd3da;
+}
+
+.featured-panel {
+  max-height: 0;
+  overflow: hidden;
+  border-top: 1px solid var(--line);
+  margin-top: 0.75rem;
+  transition: max-height 220ms ease;
+}
+
+.featured-panel-inner {
+  padding: 0.85rem 0 0.1rem;
+  max-width: 82ch;
+}
+
+.featured-block {
+  margin: 0 0 0.85rem;
+}
+
+.featured-block:last-child {
+  margin-bottom: 0;
+}
+
+.featured-block h4 {
+  margin: 0 0 0.35rem;
+  font-size: 0.84rem;
+  text-transform: uppercase;
+  letter-spacing: 0.08em;
+  color: var(--muted);
+  font-family: "IBM Plex Mono", monospace;
+}
+
+.featured-block p {
+  margin: 0 0 0.55rem;
+  color: #cdd3da;
+}
+
+.featured-block p:last-child {
+  margin-bottom: 0;
+}
+
+.project .label {
+  color: var(--muted);
+  font-family: "IBM Plex Mono", monospace;
+  font-size: 0.78rem;
+  text-transform: uppercase;
+  letter-spacing: 0.08em;
+  margin-right: 0.4rem;
+}
+
+.card {
+  border: 1px solid var(--line);
+  background: #0d1116;
+  padding: 0.85rem;
+}
+
+a {
+  color: var(--accent);
+  text-decoration: none;
+  border-bottom: 1px solid transparent;
+  transition: border-color 120ms ease-in;
+}
+
+a:hover,
+a:focus-visible {
+  border-bottom-color: var(--accent);
+  outline: none;
+}
+
+.section,
+.project,
+.card,
+.item-list li,
+.contact-list li,
+.filter-btn,
+.featured-toggle {
+  box-shadow: 0 0 0.6rem rgba(126, 215, 255, 0.05);
+}
+
+@media (max-width: 760px) {
+  .container {
+    padding-top: 2.25rem;
+  }
+
+  .projects {
+    grid-template-columns: 1fr;
+  }
+
+  .section {
+    padding: 1rem;
+  }
+}

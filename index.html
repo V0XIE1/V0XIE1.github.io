@@ -1,0 +1,91 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <meta
+      name="description"
+      content="Portfolio of Anto Sebastin, B.Tech AI & DS student focused on reliable intelligent systems."
+    />
+    <title>Anto Sebastin | Portfolio</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link
+      href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@400;500;700&family=IBM+Plex+Mono:wght@400;500&display=swap"
+      rel="stylesheet"
+    />
+    <link rel="stylesheet" href="style.css" />
+  </head>
+  <body>
+    <div class="site-grid" aria-hidden="true"></div>
+    <main class="container" id="app">
+      <header class="hero section" id="hero">
+        <p class="eyebrow">Personal Research Portfolio</p>
+        <h1 id="name"></h1>
+        <p class="role" id="role"></p>
+        <p class="tagline" id="tagline"></p>
+        <p class="intro" id="intro"></p>
+      </header>
+
+      <section class="section" id="research">
+        <h2>Research Interests</h2>
+        <ul class="item-list" id="research-list"></ul>
+      </section>
+
+      <section class="section" id="trajectory">
+        <h2>Learning Trajectory</h2>
+        <ul class="timeline" id="trajectory-list"></ul>
+      </section>
+
+      <section class="section" id="featured-investigation">
+        <h2>Featured Investigation</h2>
+        <h3 id="featured-title"></h3>
+        <div id="featured-overview"></div>
+        <button
+          type="button"
+          class="featured-toggle"
+          id="featured-toggle"
+          aria-expanded="false"
+          aria-controls="featured-panel"
+        >
+          Read Technical Breakdown
+        </button>
+        <div class="featured-panel" id="featured-panel">
+          <div class="featured-panel-inner" id="featured-content"></div>
+        </div>
+      </section>
+
+      <section class="section" id="projects">
+        <h2>Projects</h2>
+        <div class="filter-group" id="project-filters" role="group" aria-label="Project category filters">
+          <button type="button" class="filter-btn is-active" data-filter="All">All</button>
+          <button type="button" class="filter-btn" data-filter="AI Systems">AI Systems</button>
+          <button type="button" class="filter-btn" data-filter="Hardware">Hardware</button>
+          <button type="button" class="filter-btn" data-filter="Quantum">Quantum</button>
+        </div>
+        <div class="projects" id="projects-list"></div>
+      </section>
+
+      <section class="section" id="education">
+        <h2>Education</h2>
+        <div class="card" id="education-card"></div>
+      </section>
+
+      <section class="section" id="certifications">
+        <h2>Certifications</h2>
+        <ul class="item-list" id="certifications-list"></ul>
+      </section>
+
+      <section class="section" id="philosophy">
+        <h2>Philosophy</h2>
+        <p id="philosophy-text"></p>
+      </section>
+
+      <section class="section" id="contact">
+        <h2>Contact</h2>
+        <ul class="contact-list" id="contact-list"></ul>
+      </section>
+    </main>
+    <script src="script.js"></script>
+  </body>
+</html>

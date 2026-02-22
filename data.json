@@ -1,0 +1,106 @@
+{
+  "person": {
+    "name": "Anto Sebastin",
+    "role": "B.Tech Artificial Intelligence & Data Science Student"
+  },
+  "hero": {
+    "tagline": "Building decision systems under uncertainty",
+    "intro": "First-year AI & Data Science student exploring reliability in intelligent systems across software, hardware, and computational models."
+  },
+  "researchInterests": [
+    "Explainable AI",
+    "Decision theory",
+    "Error analysis",
+    "Computational modeling",
+    "AI + Quantum systems"
+  ],
+  "learningTrajectory": [
+    "Hardware Logic",
+    "Classical ML",
+    "Explainability",
+    "Adaptive Systems",
+    "Quantum Systems"
+  ],
+  "projects": [
+    {
+      "title": "Geo-Spatial Risk Scoring System",
+      "category": "AI Systems",
+      "problem": "The hardest issue is label quality: many historical landslide records are delayed, incomplete, or tied to administrative boundaries rather than exact slope locations.\nThis creates training targets that look clean in tables but are noisy in geographic reality.",
+      "approach": "The system combines slope, rainfall, soil type, and incident history into an interpretable risk score with per-feature contribution output.\nCalibration is applied so scores can be read as decision support probabilities rather than rank-only outputs.",
+      "insight": "Rainfall spikes alone produced many false alarms.\nError analysis showed that interaction terms between soil class and sustained rainfall were more informative than isolated peak-rain measurements.",
+      "decisions": "Gradient-boosted black-box variants were rejected because local planners could not audit why adjacent zones received different scores.\nA smaller transparent model was selected to preserve traceability at the cost of some raw accuracy.",
+      "limitations": "Performance drops when applied to regions with different soil taxonomies or sparse station coverage.\nThe model also underestimates rare compound events where drainage failure and rainfall coincide.",
+      "future": "Add physically grounded covariates such as drainage density and cut-slope geometry.\nThis would reduce spurious confidence in zones that look similar in weather data but differ in terrain mechanics.",
+      "repo": "https://github.com/V0XIE1"
+    },
+    {
+      "title": "Quantum Noise Diagnosis Tool",
+      "category": "Quantum",
+      "problem": "Different noise channels can produce similar fidelity degradation, so the inverse problem is not identifiable from a single summary metric.\nIn practice, this means multiple failure causes fit the same observation.",
+      "approach": "The tool ingests repeated-run fidelity traces and simple circuit descriptors, then predicts likely dominant error sources using a supervised classifier.\nOutputs include class confidence so low-separation cases are flagged instead of overclaimed.",
+      "insight": "State-preparation and readout errors were often over-attributed when only aggregate fidelity was used.\nTemporal variance features improved separation between coherent drift and stochastic noise.",
+      "featuredNarrative": "Quantum device failures are difficult to diagnose because different noise processes compress into similar fidelity loss when measured once. The ambiguity is not randomness but information collapse — the measurement discards temporal structure.\nRepeated circuit executions expose statistical signatures: coherent drift produces correlated bias across runs, stochastic noise increases variance, and state-preparation/readout errors appear as constant offsets. The tool therefore avoids single-metric inference and instead compares shot-to-shot behavior patterns.\nThe objective is not accurate classification but narrowing plausible failure mechanisms so debugging effort targets calibration rather than circuit redesign when degradation is systematic rather than random.",
+      "decisions": "Full process tomography was rejected due to measurement cost and runtime overhead.\nA reduced feature set was kept to make diagnosis feasible for iterative debugging loops.",
+      "limitations": "When two noise mechanisms are strongly coupled, class boundaries collapse and confidence becomes unstable.\nSmall training sets also bias predictions toward the most common backend conditions.",
+      "future": "Incorporate backend telemetry and gate-level calibration snapshots at inference time.\nThat additional context should reduce ambiguity in mixed-noise regimes.",
+      "repo": "https://github.com/V0XIE1"
+    },
+    {
+      "title": "Media Authenticity Analyzer",
+      "category": "AI Systems",
+      "problem": "Real-world media checks often run on CPU-only systems where latency and memory limits force strict model budgets.\nThe challenge is maintaining forensic signal quality after compression artifacts remove fine-grained cues.",
+      "approach": "A staged CPU pipeline first screens temporal consistency, then applies facial coherence checks on selected frames.\nStage ordering reduces total compute by avoiding expensive checks on obviously consistent segments.",
+      "insight": "Compression noise and deepfake artifacts overlap in high-frequency regions.\nTemporal rhythm mismatches across neighboring frames were more reliable than single-frame texture cues.",
+      "decisions": "Large end-to-end detectors were rejected because they exceeded runtime constraints and obscured failure attribution.\nModular detectors were retained so each warning can be tied to a specific inconsistency type.",
+      "limitations": "Stylized edits and aggressive frame interpolation trigger false positives.\nVery short clips provide too little temporal context for stable decisions.",
+      "future": "Add confidence calibration per codec and bitrate family.\nThis would make output scores comparable across deployment environments instead of dataset-specific.",
+      "repo": "https://github.com/V0XIE1"
+    },
+    {
+      "title": "Mood Adaptive Music AI",
+      "category": "AI Systems",
+      "problem": "User state is partially observed and changes within a session, so historical preferences are a weak proxy for immediate response.\nNaive personalization quickly overfits early clicks and stops exploring useful alternatives.",
+      "approach": "A contextual bandit updates action values online from explicit skips/likes and dwell-time-derived implicit signals.\nExploration rate is constrained to limit abrupt recommendation shifts that users interpret as random.",
+      "insight": "Most regret came from delayed feedback loops, not model capacity.\nShort-horizon context features reduced repeated low-quality selections more than adding extra music descriptors.",
+      "decisions": "Batch recommenders were rejected because update latency hid rapid mood transitions.\nComplex recurrent policies were avoided due to poor interpretability of action rationale under sparse labels.",
+      "limitations": "Cold start remains unstable when feedback is minimal or contradictory.\nImplicit signals can mislead the policy when users multitask and do not interact consistently.",
+      "future": "Introduce counterfactual evaluation with logged bandit data before policy changes.\nThat would reduce live experimentation risk and improve update reliability.",
+      "repo": "https://github.com/V0XIE1"
+    },
+    {
+      "title": "UART Transmitter Using Discrete Logic",
+      "category": "Hardware",
+      "problem": "UART errors are often intermittent because timing drift accumulates across bit periods and only appears under specific clock mismatches.\nThese failures are hard to debug once protocol behavior is hidden inside higher-level modules.",
+      "approach": "Built a discrete-logic FSM controlling start, data, parity, and stop phases with explicit state transitions and clock division.\nEach transition is observable, allowing timing verification at the signal level.",
+      "insight": "Most transmission faults were caused by state boundary timing, not logic truth-table mistakes.\nA one-cycle skew at state handoff can corrupt framing even when individual gates are correct.",
+      "decisions": "Microcontroller-based UART was rejected because internal peripheral timing is not transparent for learning failure modes.\nDiscrete logic was chosen to expose tradeoffs between gate depth and timing margins.",
+      "limitations": "The design does not scale efficiently to configurable baud rates and extended framing options.\nNoise immunity is limited without additional line conditioning and synchronization logic.",
+      "future": "Move the verified FSM into HDL with timing constraints and formal assertions.\nThis would preserve observability while making the design maintainable for larger systems.",
+      "repo": "https://github.com/V0XIE1"
+    }
+  ],
+  "education": {
+    "institution": "Karunya Institute of Technology and Sciences",
+    "degree": "B.Tech Artificial Intelligence & Data Science"
+  },
+  "certifications": [
+    "Google Vertex AI Generative AI Explorer",
+    "Quantum Computing Fundamentals - Infosys Springboard",
+    "Computer Architecture Digital Logic Circuits - Great Learning"
+  ],
+  "philosophy": "I prefer understanding mechanisms before adding abstraction layers. Frameworks speed implementation, but they can hide failure modes and causal structure. I prioritize models and systems that expose assumptions, allow targeted error analysis, and remain interpretable when behavior degrades.",
+  "contact": [
+    {
+      "label": "GitHub",
+      "url": "https://github.com/V0XIE1"
+    },
+    {
+      "label": "LinkedIn",
+      "url": "https://www.linkedin.com/in/anto-sebastin-246a9b37a/"
+    },
+    {
+      "label": "Email",
+      "url": "mailto:tanto@karunya.edu.in"
+    }
+  ]
+}
